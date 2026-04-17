@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desktop Pet — Creator Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/css/dashboard.css" />
+</head>
+<body>
+  <div class="dashboard">
+    <!-- ═══ Header ═══ -->
+    <header class="dashboard-header">
+      <div class="header-icon">🐾</div>
+      <h1>Pet Creator</h1>
+      <p class="subtitle">Design your desktop companion</p>
+    </header>
+
+    <!-- ═══ Main Grid ═══ -->
+    <main class="dashboard-grid">
+
+      <!-- ─── Pet Preview Panel ─── -->
+      <section class="clay-card preview-panel" id="preview-panel">
+        <h2 class="card-title">
+          <span class="title-icon">👁️</span>
+          Live Preview
+        </h2>
+        <div class="preview-stage" id="preview-stage">
+          <canvas id="preview-canvas"></canvas>
+        </div>
+        <div class="preview-controls">
+          <button class="clay-btn clay-btn-sm" id="btn-preview-idle">Idle</button>
+          <button class="clay-btn clay-btn-sm" id="btn-preview-walk">Walk</button>
+          <button class="clay-btn clay-btn-sm" id="btn-preview-fall">Fall</button>
+        </div>
+      </section>
+
+      <!-- ─── Asset Manager ─── -->
+      <section class="clay-card asset-panel" id="asset-panel">
+        <h2 class="card-title">
+          <span class="title-icon">🎨</span>
+          Sprite Assets
+        </h2>
+
+        <div class="asset-slot" id="asset-idle">
+          <label class="asset-label">Idle Animation</label>
+          <div class="asset-dropzone" data-anim="idle">
+            <span class="dropzone-icon">📂</span>
+            <span class="dropzone-text">Drop PNG sprite sheet or click to upload</span>
+            <input type="file" accept=".png" class="asset-input" data-anim="idle" />
+          </div>
+          <div class="asset-config">
+            <label>Frames: <input type="number" class="clay-input" id="idle-frames" value="4" min="1" max="64" /></label>
+            <label>FPS: <input type="number" class="clay-input" id="idle-fps" value="6" min="1" max="60" /></label>
+          </div>
+        </div>
+
+        <div class="asset-slot" id="asset-walk">
+          <label class="asset-label">Walk Animation</label>
+          <div class="asset-dropzone" data-anim="walk">
+            <span class="dropzone-icon">📂</span>
+            <span class="dropzone-text">Drop PNG sprite sheet or click to upload</span>
+            <input type="file" accept=".png" class="asset-input" data-anim="walk" />
+          </div>
+          <div class="asset-config">
+            <label>Frames: <input type="number" class="clay-input" id="walk-frames" value="6" min="1" max="64" /></label>
+            <label>FPS: <input type="number" class="clay-input" id="walk-fps" value="10" min="1" max="60" /></label>
+          </div>
+        </div>
+
+        <div class="asset-slot" id="asset-fall">
+          <label class="asset-label">Fall Animation</label>
+          <div class="asset-dropzone" data-anim="fall">
+            <span class="dropzone-icon">📂</span>
+            <span class="dropzone-text">Drop PNG sprite sheet or click to upload</span>
+            <input type="file" accept=".png" class="asset-input" data-anim="fall" />
+          </div>
+          <div class="asset-config">
+            <label>Frames: <input type="number" class="clay-input" id="fall-frames" value="2" min="1" max="64" /></label>
+            <label>FPS: <input type="number" class="clay-input" id="fall-fps" value="8" min="1" max="60" /></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── Behavior Configurator ─── -->
+      <section class="clay-card behavior-panel" id="behavior-panel">
+        <h2 class="card-title">
+          <span class="title-icon">⚙️</span>
+          Behavior
+        </h2>
+
+        <div class="slider-group">
+          <label class="slider-label">
+            Walk Speed
+            <span class="slider-value" id="val-walk-speed">120</span> px/s
+          </label>
+          <input type="range" class="clay-slider" id="slider-walk-speed" min="50" max="300" value="120" />
+        </div>
+
+        <div class="slider-group">
+          <label class="slider-label">
+            Jump Height
+            <span class="slider-value" id="val-jump-height">80</span> px
+          </label>
+          <input type="range" class="clay-slider" id="slider-jump-height" min="0" max="200" value="80" />
+        </div>
+
+        <div class="slider-group">
+          <label class="slider-label">
+            Idle Duration
+            <span class="slider-value" id="val-idle-freq">5</span> s
+          </label>
+          <input type="range" class="clay-slider" id="slider-idle-freq" min="1" max="30" value="5" />
+        </div>
+
+        <div class="slider-group">
+          <label class="slider-label">
+            Gravity
+            <span class="slider-value" id="val-gravity">980</span> px/s²
+          </label>
+          <input type="range" class="clay-slider" id="slider-gravity" min="200" max="2000" value="980" />
+        </div>
+
+        <div class="slider-group">
+          <label class="slider-label">
+            Bounciness
+            <span class="slider-value" id="val-bounce">0.3</span>
+          </label>
+          <input type="range" class="clay-slider" id="slider-bounce" min="0" max="100" value="30" />
+        </div>
+      </section>
+
+      <!-- ─── Export / Import ─── -->
+      <section class="clay-card export-panel" id="export-panel">
+        <h2 class="card-title">
+          <span class="title-icon">📦</span>
+          Share & Save
+        </h2>
+
+        <div class="pet-name-group">
+          <label class="slider-label">Pet Name</label>
+          <input type="text" class="clay-input clay-input-lg" id="input-pet-name" value="My Cat" placeholder="Name your pet..." />
+        </div>
+
+        <div class="export-actions">
+          <button class="clay-btn clay-btn-primary" id="btn-save">
+            <span class="btn-icon">💾</span> Save Configuration
+          </button>
+          <button class="clay-btn clay-btn-accent" id="btn-export">
+            <span class="btn-icon">📤</span> Export .pet File
+          </button>
+          <button class="clay-btn clay-btn-secondary" id="btn-import">
+            <span class="btn-icon">📥</span> Import .pet File
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ═══ Footer ═══ -->
+    <footer class="dashboard-footer">
+      <span>Desktop Pet v1.0</span>
+      <span class="footer-dot">·</span>
+      <span>Made with 💜</span>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="src/js/dashboard/main.js"></script>
+  <script src="src/js/dashboard/assetManager.js"></script>
+  <script src="src/js/dashboard/behaviorConfig.js"></script>
+  <script src="src/js/dashboard/exportImport.js"></script>
+</body>
+</html>

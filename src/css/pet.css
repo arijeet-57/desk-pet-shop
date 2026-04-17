@@ -1,0 +1,26 @@
+/* ─── Pet Overlay — Fully Transparent Canvas ─────────────────── */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  /* macOS workaround: a near-invisible bg so hit-testing works */
+  /* background: rgba(255, 255, 255, 0.001); */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#pet-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;       /* crispy pixel art scaling  */
+  image-rendering: crisp-edges;
+}

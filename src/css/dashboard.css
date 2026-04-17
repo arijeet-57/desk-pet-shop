@@ -1,0 +1,518 @@
+/* ─── Dashboard — Claymorphic Design System ──────────────────── */
+/* Soft, inflated 3D clay aesthetic with pastel purples + warm tones */
+
+/* ─── Variables ─────────────────────────────────────────────── */
+:root {
+  /* Palette */
+  --bg-deep:       #2a1f3d;
+  --bg-surface:    #362952;
+  --clay-base:     #f0e6ff;
+  --clay-light:    #faf5ff;
+  --clay-mid:      #d4bfff;
+  --clay-dark:     #a37de8;
+  --clay-deeper:   #7e5bbf;
+  --accent-warm:   #ffb86c;
+  --accent-pink:   #ff79c6;
+  --accent-green:  #50fa7b;
+  --text-primary:  #1a1028;
+  --text-secondary:#5e4a7a;
+  --text-light:    #f8f0ff;
+  --text-muted:    #8e7aa8;
+
+  /* Clay shadow presets */
+  --shadow-clay:
+    8px 8px 20px rgba(90, 60, 140, 0.25),
+    inset 3px 3px 8px rgba(255, 255, 255, 0.55),
+    inset -3px -3px 8px rgba(130, 90, 190, 0.2);
+  --shadow-clay-hover:
+    10px 10px 24px rgba(90, 60, 140, 0.35),
+    inset 3px 3px 10px rgba(255, 255, 255, 0.65),
+    inset -3px -3px 10px rgba(130, 90, 190, 0.25);
+  --shadow-clay-pressed:
+    2px 2px 8px rgba(90, 60, 140, 0.2),
+    inset 4px 4px 10px rgba(130, 90, 190, 0.3),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.2);
+
+  /* Sizing */
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+
+  /* Fonts */
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ─── Reset & Base ──────────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-deep);
+  color: var(--text-light);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(163, 125, 232, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 100%, rgba(255, 121, 198, 0.1) 0%, transparent 50%),
+    var(--bg-deep);
+}
+
+/* ─── Dashboard Layout ──────────────────────────────────────── */
+.dashboard {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-height: 100vh;
+}
+
+/* ─── Header ────────────────────────────────────────────────── */
+.dashboard-header {
+  text-align: center;
+  padding: 20px 0 8px;
+}
+
+.header-icon {
+  font-size: 48px;
+  margin-bottom: 8px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.dashboard-header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--clay-mid), var(--accent-pink), var(--accent-warm));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+/* ─── Main Grid ─────────────────────────────────────────────── */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 24px;
+}
+
+.preview-panel { grid-column: 1; grid-row: 1; }
+.asset-panel   { grid-column: 2; grid-row: 1 / span 2; }
+.behavior-panel{ grid-column: 1; grid-row: 2; }
+.export-panel  { grid-column: 1 / span 2; grid-row: 3; }
+
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .preview-panel, .asset-panel, .behavior-panel, .export-panel {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+/* ─── Clay Card ─────────────────────────────────────────────── */
+.clay-card {
+  background: var(--clay-base);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-clay);
+  color: var(--text-primary);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.clay-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-clay-hover);
+}
+
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--clay-deeper);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.title-icon {
+  font-size: 1.3rem;
+}
+
+/* ─── Clay Button ───────────────────────────────────────────── */
+.clay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(145deg, #c3a6f0, #a97de8);
+  border-radius: var(--radius-md);
+  border: none;
+  padding: 14px 28px;
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow:
+    6px 6px 14px rgba(120, 80, 180, 0.35),
+    inset 2px 2px 6px rgba(255, 255, 255, 0.3),
+    inset -2px -2px 6px rgba(100, 60, 160, 0.2);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+}
+
+.clay-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    8px 8px 18px rgba(120, 80, 180, 0.45),
+    inset 2px 2px 6px rgba(255, 255, 255, 0.4),
+    inset -2px -2px 6px rgba(100, 60, 160, 0.25);
+}
+
+.clay-btn:active {
+  transform: translateY(1px);
+  box-shadow: var(--shadow-clay-pressed);
+}
+
+.clay-btn-sm {
+  padding: 8px 18px;
+  font-size: 0.85rem;
+  border-radius: var(--radius-sm);
+}
+
+.clay-btn-primary {
+  background: linear-gradient(145deg, #50fa7b, #3bd66a);
+  color: #1a3a25;
+  box-shadow:
+    6px 6px 14px rgba(50, 180, 90, 0.3),
+    inset 2px 2px 6px rgba(255, 255, 255, 0.35),
+    inset -2px -2px 6px rgba(40, 140, 70, 0.2);
+}
+
+.clay-btn-primary:hover {
+  box-shadow:
+    8px 8px 18px rgba(50, 180, 90, 0.4),
+    inset 2px 2px 6px rgba(255, 255, 255, 0.45),
+    inset -2px -2px 6px rgba(40, 140, 70, 0.25);
+}
+
+.clay-btn-accent {
+  background: linear-gradient(145deg, #ffb86c, #f0a050);
+  color: #3a2810;
+  box-shadow:
+    6px 6px 14px rgba(200, 140, 60, 0.3),
+    inset 2px 2px 6px rgba(255, 255, 255, 0.35),
+    inset -2px -2px 6px rgba(180, 120, 50, 0.2);
+}
+
+.clay-btn-accent:hover {
+  box-shadow:
+    8px 8px 18px rgba(200, 140, 60, 0.4),
+    inset 2px 2px 6px rgba(255, 255, 255, 0.45),
+    inset -2px -2px 6px rgba(180, 120, 50, 0.25);
+}
+
+.clay-btn-secondary {
+  background: linear-gradient(145deg, #e0d4f5, #c8b8e8);
+  color: var(--clay-deeper);
+  box-shadow:
+    6px 6px 14px rgba(140, 110, 190, 0.25),
+    inset 2px 2px 6px rgba(255, 255, 255, 0.4),
+    inset -2px -2px 6px rgba(160, 130, 200, 0.2);
+}
+
+.clay-btn-secondary:hover {
+  box-shadow:
+    8px 8px 18px rgba(140, 110, 190, 0.35),
+    inset 2px 2px 6px rgba(255, 255, 255, 0.5),
+    inset -2px -2px 6px rgba(160, 130, 200, 0.25);
+}
+
+.btn-icon {
+  font-size: 1.1rem;
+}
+
+/* ─── Clay Input ────────────────────────────────────────────── */
+.clay-input {
+  background: var(--clay-light);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  width: 70px;
+  box-shadow:
+    inset 3px 3px 6px rgba(130, 90, 190, 0.15),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.6);
+  transition: box-shadow 0.2s ease;
+  outline: none;
+}
+
+.clay-input:focus {
+  box-shadow:
+    inset 3px 3px 8px rgba(130, 90, 190, 0.25),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.7),
+    0 0 0 3px rgba(169, 125, 232, 0.3);
+}
+
+.clay-input-lg {
+  width: 100%;
+  padding: 12px 18px;
+  font-size: 1rem;
+  border-radius: var(--radius-md);
+}
+
+/* ─── Preview Panel ─────────────────────────────────────────── */
+.preview-stage {
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 4px 4px 10px rgba(0, 0, 0, 0.3),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+#preview-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.preview-controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* ─── Asset Manager ─────────────────────────────────────────── */
+.asset-slot {
+  margin-bottom: 18px;
+}
+
+.asset-slot:last-child {
+  margin-bottom: 0;
+}
+
+.asset-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--clay-deeper);
+  margin-bottom: 8px;
+}
+
+.asset-dropzone {
+  position: relative;
+  border: 2px dashed var(--clay-mid);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  background: rgba(212, 191, 255, 0.08);
+  margin-bottom: 10px;
+}
+
+.asset-dropzone:hover {
+  border-color: var(--clay-dark);
+  background: rgba(212, 191, 255, 0.18);
+}
+
+.asset-dropzone.has-file {
+  border-color: var(--accent-green);
+  border-style: solid;
+  background: rgba(80, 250, 123, 0.08);
+}
+
+.dropzone-icon {
+  font-size: 1.4rem;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.dropzone-text {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.asset-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.asset-config {
+  display: flex;
+  gap: 16px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.asset-config label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ─── Sliders ───────────────────────────────────────────────── */
+.slider-group {
+  margin-bottom: 18px;
+}
+
+.slider-group:last-child {
+  margin-bottom: 0;
+}
+
+.slider-label {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.slider-value {
+  font-weight: 700;
+  color: var(--clay-dark);
+  min-width: 36px;
+  text-align: right;
+}
+
+.clay-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border-radius: 10px;
+  background: var(--clay-light);
+  box-shadow:
+    inset 2px 2px 5px rgba(130, 90, 190, 0.15),
+    inset -1px -1px 3px rgba(255, 255, 255, 0.5);
+  outline: none;
+  cursor: pointer;
+}
+
+.clay-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #c3a6f0, #a97de8);
+  border: none;
+  cursor: pointer;
+  box-shadow:
+    3px 3px 8px rgba(120, 80, 180, 0.4),
+    inset 1px 1px 3px rgba(255, 255, 255, 0.4),
+    inset -1px -1px 3px rgba(100, 60, 160, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.clay-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow:
+    4px 4px 10px rgba(120, 80, 180, 0.5),
+    inset 1px 1px 4px rgba(255, 255, 255, 0.5),
+    inset -1px -1px 4px rgba(100, 60, 160, 0.35);
+}
+
+.clay-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #c3a6f0, #a97de8);
+  border: none;
+  cursor: pointer;
+  box-shadow:
+    3px 3px 8px rgba(120, 80, 180, 0.4),
+    inset 1px 1px 3px rgba(255, 255, 255, 0.4),
+    inset -1px -1px 3px rgba(100, 60, 160, 0.3);
+}
+
+/* ─── Export / Import Panel ─────────────────────────────────── */
+.pet-name-group {
+  margin-bottom: 18px;
+}
+
+.export-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* ─── Footer ────────────────────────────────────────────────── */
+.dashboard-footer {
+  text-align: center;
+  padding: 16px 0 8px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-dot {
+  opacity: 0.5;
+}
+
+/* ─── Utility Animations ────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.clay-card {
+  animation: fadeIn 0.5s ease-out both;
+}
+
+.clay-card:nth-child(1) { animation-delay: 0.05s; }
+.clay-card:nth-child(2) { animation-delay: 0.12s; }
+.clay-card:nth-child(3) { animation-delay: 0.19s; }
+.clay-card:nth-child(4) { animation-delay: 0.26s; }
+
+/* ─── Scrollbar Styling ─────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--clay-deeper);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--clay-dark);
+}

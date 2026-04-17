@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desktop Pet</title>
+  <link rel="stylesheet" href="src/css/pet.css" />
+</head>
+<body>
+  <!--
+    The entire window is transparent. Only the <canvas> region
+    where the sprite is drawn will be visually present.
+  -->
+  <canvas id="pet-canvas"></canvas>
+
+  <!-- Load modules in order: utilities → engine → state machine → entry -->
+  <script src="src/js/pet/monitor.js"></script>
+  <script src="src/js/pet/spriteEngine.js"></script>
+  <script src="src/js/pet/physics.js"></script>
+  <script src="src/js/pet/stateMachine.js"></script>
+  <script src="src/js/pet/main.js"></script>
+</body>
+</html>

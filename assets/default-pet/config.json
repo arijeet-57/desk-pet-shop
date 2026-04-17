@@ -1,0 +1,38 @@
+{
+  "name": "Default Cat",
+  "version": "1.0.0",
+  "sprites": {
+    "idle": {
+      "file": "idle.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frameCount": 4,
+      "fps": 6
+    },
+    "walk": {
+      "file": "walk.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frameCount": 6,
+      "fps": 10
+    },
+    "fall": {
+      "file": "fall.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frameCount": 2,
+      "fps": 8
+    }
+  },
+  "behavior": {
+    "walkSpeed": 120,
+    "jumpHeight": 80,
+    "idleFrequency": 5,
+    "gravity": 980,
+    "bounceCoefficient": 0.3
+  },
+  "display": {
+    "scale": 2,
+    "taskbarMargin": 48
+  }
+}
